@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Guerras Locas</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Parisienne&family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"> 
+</head>
+<body>
+    
+    <section id="seleccionar-mascota">
+        <h1 class="titulo">⚔ Las Guerras Locas ⚔</h1>
+        <h2>Elige tu mascota</h2> 
+        <div id="contenedorTarjeta" class="tarjetas"></div>
+        <button id="boton-mascota">Seleccionar</button>
+    </section>
+
+    <section id="ver-mapa" style="display: none;">
+        <h1 class="titulo">⚔ Recorrer el Mapa ⚔</h1>
+        <canvas id="mapa"></canvas>
+        <div class="controles-mapa">
+            <button onmousedown="moverArriba()" onmouseup="detenerMovimiento()" onmouseleave="detenerMovimiento()">Arriba</button>
+            <div class="controles-horizontales">
+                <button onmousedown="moverIzquierda()" onmouseup="detenerMovimiento()" onmouseleave="detenerMovimiento()">Izquierda</button>
+                <button onmousedown="moverDerecha()" onmouseup="detenerMovimiento()" onmouseleave="detenerMovimiento()">Derecha</button>
+            </div>
+            <button onmousedown="moverAbajo()" onmouseup="detenerMovimiento()" onmouseleave="detenerMovimiento()">Abajo</button>
+        </div>
+    </section>
+
+    <section id="seleccionar-ataque" style="display: none;">
+        <h1 class="titulo">⚔ Fase de Combate ⚔</h1>
+        <div id="contenedorAtaques" class="botones-ataque"></div>
+        
+        <div class="mensajes-container">
+            <p id="resultado">¡Mucha suerte!</p>           
+            <div id="mensaje"></div> 
+            <div class="detalles-combate">
+                <div>
+                    <h3 id="mascota-jugador">-</h3>
+                    <p class="marcador">Vidas: <span id="vidas-Jugador">5</span></p>
+                    <div id="ataque-Del-Jugador"></div>     
+                </div>
+                <div>
+                    <h3 id="mascota-enemigo">-</h3>
+                    <p class="marcador">Vidas: <span id="Vidas-Enemigo">5</span></p>
+                    <div id="ataque-Del-Enemigo"></div>
+                </div>
+            </div>
+        </div>
+        <section id="reiniciar">
+            <button id="boton-reiniciar">Reiniciar Juego</button>
+        </section>
+    </section>
+    
+
+    <script src="guerra.js" defer></script>
+</body>
+</html>
